@@ -1,0 +1,40 @@
+services:
+  # ── Backend (Express.js) ──────────────────────────────────────────────────
+  - type: web
+    name: hotelier-backend
+    env: node
+    rootDir: backend
+    buildCommand: npm install && npm run build
+    startCommand: node dist/server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        value: ./data/hotelier.db
+      - key: CORS_ORIGIN
+        fromService:
+          type: web
+          name: hotelier-frontend
+          property: host
+
+  # ── Frontend (Next.js) ───────────────────────────────────────────────────
+  - type: web
+    name: hotelier-frontend
+    env: node
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_APP_NAME
+        value: The HOTELIER
+      - key: NEXT_PUBLIC_API_URL
+        fromService:
+          type: web
+          name: hotelier-backend
+          property: host

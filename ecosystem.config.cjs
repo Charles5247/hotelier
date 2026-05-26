@@ -1,0 +1,42 @@
+module.exports = {
+  apps: [
+    {
+      name: 'hotelier-frontend',
+      script: 'node',
+      args: '.next/standalone/server.js',
+      cwd: '/home/user/hotelier',
+      env: {
+        NODE_ENV: 'production',
+        PORT: 3000,
+        HOSTNAME: '0.0.0.0',
+        NEXT_PUBLIC_APP_NAME: 'The HOTELIER',
+        NEXT_PUBLIC_API_URL: 'http://localhost:5000',
+      },
+      instances: 1,
+      exec_mode: 'fork',
+      watch: false,
+      max_memory_restart: '512M',
+      error_file: './logs/frontend-error.log',
+      out_file: './logs/frontend-out.log',
+    },
+    {
+      name: 'hotelier-backend',
+      script: 'node',
+      args: 'dist/server.js',
+      cwd: '/home/user/hotelier/backend',
+      env: {
+        NODE_ENV: 'production',
+        PORT: 5000,
+        JWT_SECRET: 'hotelier-super-secret-jwt-key-2025-change-in-production',
+        DATABASE_URL: './data/hotelier.db',
+        CORS_ORIGIN: 'http://localhost:3000',
+      },
+      instances: 1,
+      exec_mode: 'fork',
+      watch: false,
+      max_memory_restart: '400M',
+      error_file: './logs/backend-error.log',
+      out_file: './logs/backend-out.log',
+    },
+  ],
+};

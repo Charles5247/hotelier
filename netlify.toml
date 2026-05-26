@@ -1,0 +1,24 @@
+[build]
+  command     = "npm run build"
+  publish     = ".next"
+
+[build.environment]
+  NODE_VERSION          = "20"
+  NEXT_PUBLIC_APP_NAME  = "The HOTELIER"
+
+# Next.js requires @netlify/plugin-nextjs for full SSR support
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[[redirects]]
+  from   = "/api/*"
+  to     = ":NEXT_PUBLIC_API_URL/api/:splat"
+  status = 200
+  force  = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options       = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy       = "strict-origin-when-cross-origin"

@@ -1,0 +1,6 @@
+backend/
+mobile/
+*.tar.gz
+*.zip
+.env
+backend/.env

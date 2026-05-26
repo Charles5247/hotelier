@@ -1,0 +1,53 @@
+{
+  "app": {
+    "name": "The HOTELIER",
+    "tagline": "Where Luxury Meets Legacy"
+  },
+  "nav": {
+    "rooms": "Rooms",
+    "amenities": "Amenities",
+    "about": "About",
+    "contact": "Contact",
+    "signin": "Sign In",
+    "book": "Book Now"
+  },
+  "auth": {
+    "login": "Sign In",
+    "register": "Create Account",
+    "logout": "Sign Out",
+    "email": "Email Address",
+    "password": "Password",
+    "name": "Full Name",
+    "phone": "Phone Number"
+  },
+  "booking": {
+    "checkin": "Check-in",
+    "checkout": "Check-out",
+    "guests": "Guests",
+    "search": "Search Rooms",
+    "book": "Book Now",
+    "confirm": "Confirm Booking",
+    "cancel": "Cancel Booking"
+  },
+  "status": {
+    "available": "Available",
+    "occupied": "Occupied",
+    "cleaning": "Cleaning",
+    "maintenance": "Maintenance",
+    "pending": "Pending",
+    "confirmed": "Confirmed",
+    "checked_in": "Checked In",
+    "checked_out": "Checked Out",
+    "cancelled": "Cancelled"
+  },
+  "keycard": {
+    "title": "Key Card Access System",
+    "active": "Active Cards",
+    "logs": "Access Logs",
+    "issue": "Issue Card",
+    "validate": "Validate",
+    "granted": "ACCESS GRANTED",
+    "denied": "ACCESS DENIED",
+    "override": "Admin Override"
+  }
+}
